@@ -1,0 +1,12 @@
+meta:
+  environment: python
+  toolchain:
+    name: pip
+
+build:
+  requirementsFile: requirements.txt # указываем файл с зависимостями
+
+run:
+  command: gunicorn --bind 0.0.0.0:5000 check_work:app
+  containerPort: 5000
+  persistenceMount: /data # для сохранения базы данных (SQLite)
